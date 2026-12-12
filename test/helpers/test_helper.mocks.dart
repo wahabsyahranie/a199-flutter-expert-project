@@ -6,8 +6,8 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 
 import 'dart:async' as _i6;
-import 'dart:convert' as _i19;
-import 'dart:typed_data' as _i20;
+import 'dart:convert' as _i21;
+import 'dart:typed_data' as _i22;
 
 import 'package:dartz/dartz.dart' as _i2;
 import 'package:ditonton/common/failure.dart' as _i7;
@@ -15,9 +15,11 @@ import 'package:ditonton/data/datasources/db/database_helper.dart' as _i15;
 import 'package:ditonton/data/datasources/movie_local_data_source.dart' as _i12;
 import 'package:ditonton/data/datasources/movie_remote_data_source.dart'
     as _i10;
+import 'package:ditonton/data/datasources/tv_remote_data_source.dart' as _i19;
 import 'package:ditonton/data/models/movie_detail_model.dart' as _i3;
 import 'package:ditonton/data/models/movie_model.dart' as _i11;
 import 'package:ditonton/data/models/movie_table.dart' as _i13;
+import 'package:ditonton/data/models/tv_model.dart' as _i20;
 import 'package:ditonton/domain/entities/movie.dart' as _i8;
 import 'package:ditonton/domain/entities/movie_detail.dart' as _i9;
 import 'package:ditonton/domain/entities/tv.dart' as _i18;
@@ -367,6 +369,22 @@ class MockTvRepository extends _i1.Mock implements _i17.TvRepository {
       ) as _i6.Future<_i2.Either<_i7.Failure, List<_i18.Tv>>>);
 }
 
+/// A class which mocks [TvRemoteDataSource].
+///
+/// See the documentation for Mockito's code generation for more information.
+class MockTvRemoteDataSource extends _i1.Mock
+    implements _i19.TvRemoteDataSource {
+  MockTvRemoteDataSource() {
+    _i1.throwOnMissingStub(this);
+  }
+
+  @override
+  _i6.Future<List<_i20.TvModel>> getPopularTv() => (super.noSuchMethod(
+    Invocation.method(#getPopularTv, []),
+    returnValue: _i6.Future<List<_i20.TvModel>>.value(<_i20.TvModel>[]),
+  ) as _i6.Future<List<_i20.TvModel>>);
+}
+
 /// A class which mocks [Client].
 ///
 /// See the documentation for Mockito's code generation for more information.
@@ -404,7 +422,7 @@ class MockHttpClient extends _i1.Mock implements _i4.Client {
     Uri? url, {
     Map<String, String>? headers,
     Object? body,
-    _i19.Encoding? encoding,
+    _i21.Encoding? encoding,
   }) => (super.noSuchMethod(
     Invocation.method(
       #post,
@@ -428,7 +446,7 @@ class MockHttpClient extends _i1.Mock implements _i4.Client {
     Uri? url, {
     Map<String, String>? headers,
     Object? body,
-    _i19.Encoding? encoding,
+    _i21.Encoding? encoding,
   }) => (super.noSuchMethod(
     Invocation.method(
       #put,
@@ -452,7 +470,7 @@ class MockHttpClient extends _i1.Mock implements _i4.Client {
     Uri? url, {
     Map<String, String>? headers,
     Object? body,
-    _i19.Encoding? encoding,
+    _i21.Encoding? encoding,
   }) => (super.noSuchMethod(
     Invocation.method(
       #patch,
@@ -476,7 +494,7 @@ class MockHttpClient extends _i1.Mock implements _i4.Client {
     Uri? url, {
     Map<String, String>? headers,
     Object? body,
-    _i19.Encoding? encoding,
+    _i21.Encoding? encoding,
   }) => (super.noSuchMethod(
     Invocation.method(
       #delete,
@@ -508,13 +526,13 @@ class MockHttpClient extends _i1.Mock implements _i4.Client {
       ) as _i6.Future<String>);
 
   @override
-  _i6.Future<_i20.Uint8List> readBytes(
+  _i6.Future<_i22.Uint8List> readBytes(
     Uri? url, {
     Map<String, String>? headers,
   }) => (super.noSuchMethod(
     Invocation.method(#readBytes, [url], {#headers: headers}),
-    returnValue: _i6.Future<_i20.Uint8List>.value(_i20.Uint8List(0)),
-  ) as _i6.Future<_i20.Uint8List>);
+    returnValue: _i6.Future<_i22.Uint8List>.value(_i22.Uint8List(0)),
+  ) as _i6.Future<_i22.Uint8List>);
 
   @override
   _i6.Future<_i4.StreamedResponse> send(_i4.BaseRequest? request) =>
