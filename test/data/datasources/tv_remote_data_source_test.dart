@@ -54,4 +54,70 @@ void main() {
       },
     );
   });
+
+  group('get top rated tv', () {
+    final tTvList = TvResponse.fromJson(
+      json.decode(readJson('dummy_data/tv_popular.json')),
+    ).tvList;
+
+    test(
+      'should return list of tv model when the response code is 200',
+      () async {
+        when(mockHttpClient.get(Uri.parse('$BASE_URL/tv/top_rated?$API_KEY')))
+            .thenAnswer(
+              (_) async =>
+                  http.Response(readJson('dummy_data/tv_popular.json'), 200),
+            );
+
+        final result = await dataSource.getTopRatedTv();
+
+        expect(result, tTvList);
+      },
+    );
+
+    test(
+      'should throw a ServerException when the response code is 404 or other',
+      () async {
+        when(mockHttpClient.get(Uri.parse('$BASE_URL/tv/top_rated?$API_KEY')))
+            .thenAnswer((_) async => http.Response('Not Found', 404));
+
+        final call = dataSource.getTopRatedTv();
+
+        expect(() => call, throwsA(isA<ServerException>()));
+      },
+    );
+  });
+
+  group('get on the air tv', () {
+    final tTvList = TvResponse.fromJson(
+      json.decode(readJson('dummy_data/tv_popular.json')),
+    ).tvList;
+
+    test(
+      'should return list of tv model when the response code is 200',
+      () async {
+        when(mockHttpClient.get(Uri.parse('$BASE_URL/tv/on_the_air?$API_KEY')))
+            .thenAnswer(
+              (_) async =>
+                  http.Response(readJson('dummy_data/tv_popular.json'), 200),
+            );
+
+        final result = await dataSource.getOnTheAirTv();
+
+        expect(result, tTvList);
+      },
+    );
+
+    test(
+      'should throw a ServerException when the response code is 404 or other',
+      () async {
+        when(mockHttpClient.get(Uri.parse('$BASE_URL/tv/on_the_air?$API_KEY')))
+            .thenAnswer((_) async => http.Response('Not Found', 404));
+
+        final call = dataSource.getOnTheAirTv();
+
+        expect(() => call, throwsA(isA<ServerException>()));
+      },
+    );
+  });
 }

@@ -78,4 +78,82 @@ void main() {
       );
     });
   });
+
+  group('Top Rated Tv', () {
+    test(
+      'should return tv list when call to data source is successful',
+      () async {
+        when(mockTvRemoteDataSource.getTopRatedTv())
+            .thenAnswer((_) async => tTvModelList);
+
+        final result = await repository.getTopRatedTv();
+
+        final resultList = result.getOrElse(() => []);
+        expect(resultList, testTvList);
+      },
+    );
+
+    test(
+      'should return Server Failure when call to data source is unsuccessful',
+      () async {
+        when(mockTvRemoteDataSource.getTopRatedTv())
+            .thenThrow(ServerException());
+
+        final result = await repository.getTopRatedTv();
+
+        expect(result, Left(ServerFailure('')));
+      },
+    );
+
+    test('should return connection failure when device is not connected to the internet', () async {
+      when(mockTvRemoteDataSource.getTopRatedTv())
+          .thenThrow(SocketException('Failed to connect to the network'));
+
+      final result = await repository.getTopRatedTv();
+
+      expect(
+        result,
+        Left(ConnectionFailure('Failed to connect to the network')),
+      );
+    });
+  });
+
+  group('On The Air Tv', () {
+    test(
+      'should return tv list when call to data source is successful',
+      () async {
+        when(mockTvRemoteDataSource.getOnTheAirTv())
+            .thenAnswer((_) async => tTvModelList);
+
+        final result = await repository.getOnTheAirTv();
+
+        final resultList = result.getOrElse(() => []);
+        expect(resultList, testTvList);
+      },
+    );
+
+    test(
+      'should return Server Failure when call to data source is unsuccessful',
+      () async {
+        when(mockTvRemoteDataSource.getOnTheAirTv())
+            .thenThrow(ServerException());
+
+        final result = await repository.getOnTheAirTv();
+
+        expect(result, Left(ServerFailure('')));
+      },
+    );
+
+    test('should return connection failure when device is not connected to the internet', () async {
+      when(mockTvRemoteDataSource.getOnTheAirTv())
+          .thenThrow(SocketException('Failed to connect to the network'));
+
+      final result = await repository.getOnTheAirTv();
+
+      expect(
+        result,
+        Left(ConnectionFailure('Failed to connect to the network')),
+      );
+    });
+  });
 }
