@@ -72,7 +72,7 @@ class TvModel extends Equatable {
     "vote_count": voteCount,
   };
 
-  Tv toEntities() {
+  Tv toEntity() {
     return Tv(
       adult: adult,
       backdropPath: backdropPath,
