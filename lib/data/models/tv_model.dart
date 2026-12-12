@@ -66,7 +66,7 @@ class TvModel extends Equatable {
     "popularity": popularity,
     "poster_path": posterPath,
     "first_air_date": firstAirDate,
-    "false": softcore,
+    "softcore": false,
     "name": name,
     "vote_average": voteAverage,
     "vote_count": voteCount,
