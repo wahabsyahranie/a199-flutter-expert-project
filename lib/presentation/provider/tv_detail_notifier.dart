@@ -51,7 +51,6 @@ class TvDetailNotifier extends ChangeNotifier {
           (failure) {
             _recommendationState = RequestState.Error;
             _message = failure.message;
-            notifyListeners();
           },
           (tvList) {
             _recommendationState = RequestState.Loaded;
