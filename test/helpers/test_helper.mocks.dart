@@ -367,6 +367,30 @@ class MockTvRepository extends _i1.Mock implements _i17.TvRepository {
           ),
         ),
       ) as _i6.Future<_i2.Either<_i7.Failure, List<_i18.Tv>>>);
+
+  @override
+  _i6.Future<_i2.Either<_i7.Failure, List<_i18.Tv>>> getTopRatedTv() =>
+      (super.noSuchMethod(
+        Invocation.method(#getTopRatedTv, []),
+        returnValue: _i6.Future<_i2.Either<_i7.Failure, List<_i18.Tv>>>.value(
+          _FakeEither_0<_i7.Failure, List<_i18.Tv>>(
+            this,
+            Invocation.method(#getTopRatedTv, []),
+          ),
+        ),
+      ) as _i6.Future<_i2.Either<_i7.Failure, List<_i18.Tv>>>);
+
+  @override
+  _i6.Future<_i2.Either<_i7.Failure, List<_i18.Tv>>> getOnTheAirTv() =>
+      (super.noSuchMethod(
+        Invocation.method(#getOnTheAirTv, []),
+        returnValue: _i6.Future<_i2.Either<_i7.Failure, List<_i18.Tv>>>.value(
+          _FakeEither_0<_i7.Failure, List<_i18.Tv>>(
+            this,
+            Invocation.method(#getOnTheAirTv, []),
+          ),
+        ),
+      ) as _i6.Future<_i2.Either<_i7.Failure, List<_i18.Tv>>>);
 }
 
 /// A class which mocks [TvRemoteDataSource].
@@ -381,6 +405,18 @@ class MockTvRemoteDataSource extends _i1.Mock
   @override
   _i6.Future<List<_i20.TvModel>> getPopularTv() => (super.noSuchMethod(
     Invocation.method(#getPopularTv, []),
+    returnValue: _i6.Future<List<_i20.TvModel>>.value(<_i20.TvModel>[]),
+  ) as _i6.Future<List<_i20.TvModel>>);
+
+  @override
+  _i6.Future<List<_i20.TvModel>> getTopRatedTv() => (super.noSuchMethod(
+    Invocation.method(#getTopRatedTv, []),
+    returnValue: _i6.Future<List<_i20.TvModel>>.value(<_i20.TvModel>[]),
+  ) as _i6.Future<List<_i20.TvModel>>);
+
+  @override
+  _i6.Future<List<_i20.TvModel>> getOnTheAirTv() => (super.noSuchMethod(
+    Invocation.method(#getOnTheAirTv, []),
     returnValue: _i6.Future<List<_i20.TvModel>>.value(<_i20.TvModel>[]),
   ) as _i6.Future<List<_i20.TvModel>>);
 }
