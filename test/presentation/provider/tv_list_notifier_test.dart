@@ -173,5 +173,4 @@ void main() {
       expect(listenerCallCount, 2);
     });
   });
-
 }
