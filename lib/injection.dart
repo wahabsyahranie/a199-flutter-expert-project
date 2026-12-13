@@ -111,7 +111,10 @@ void init() {
   );
 
   locator.registerLazySingleton<TvRepository>(
-    () => TvRepositoryImpl(remoteDataSource: locator()),
+    () => TvRepositoryImpl(
+      remoteDataSource: locator(),
+      localDataSource: locator(),
+    ),
   );
 
   // data sources

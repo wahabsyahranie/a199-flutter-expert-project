@@ -14,10 +14,15 @@ import '../../helpers/test_helper.mocks.dart';
 void main() {
   late TvRepositoryImpl repository;
   late MockTvRemoteDataSource mockTvRemoteDataSource;
+  late MockTvLocalDataSource mockTvLocalDataSource;
 
   setUp(() {
     mockTvRemoteDataSource = MockTvRemoteDataSource();
-    repository = TvRepositoryImpl(remoteDataSource: mockTvRemoteDataSource);
+    mockTvLocalDataSource = MockTvLocalDataSource();
+    repository = TvRepositoryImpl(
+      remoteDataSource: mockTvRemoteDataSource,
+      localDataSource: mockTvLocalDataSource,
+    );
   });
 
   const tTvModel = TvModel(
