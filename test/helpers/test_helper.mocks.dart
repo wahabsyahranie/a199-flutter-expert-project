@@ -424,6 +424,18 @@ class MockTvRepository extends _i1.Mock implements _i18.TvRepository {
       ),
     ),
   ) as _i7.Future<_i2.Either<_i8.Failure, List<_i19.Tv>>>);
+
+  @override
+  _i7.Future<_i2.Either<_i8.Failure, List<_i19.Tv>>> searchTv(String? query) =>
+      (super.noSuchMethod(
+        Invocation.method(#searchTv, [query]),
+        returnValue: _i7.Future<_i2.Either<_i8.Failure, List<_i19.Tv>>>.value(
+          _FakeEither_0<_i8.Failure, List<_i19.Tv>>(
+            this,
+            Invocation.method(#searchTv, [query]),
+          ),
+        ),
+      ) as _i7.Future<_i2.Either<_i8.Failure, List<_i19.Tv>>>);
 }
 
 /// A class which mocks [TvRemoteDataSource].
@@ -467,6 +479,12 @@ class MockTvRemoteDataSource extends _i1.Mock
         Invocation.method(#getTvRecommendations, [id]),
         returnValue: _i7.Future<List<_i22.TvModel>>.value(<_i22.TvModel>[]),
       ) as _i7.Future<List<_i22.TvModel>>);
+
+  @override
+  _i7.Future<List<_i22.TvModel>> searchTv(String? query) => (super.noSuchMethod(
+    Invocation.method(#searchTv, [query]),
+    returnValue: _i7.Future<List<_i22.TvModel>>.value(<_i22.TvModel>[]),
+  ) as _i7.Future<List<_i22.TvModel>>);
 }
 
 /// A class which mocks [Client].
