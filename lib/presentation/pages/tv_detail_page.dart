@@ -1,5 +1,11 @@
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:ditonton/common/constants.dart';
 import 'package:ditonton/common/state_enum.dart';
+import 'package:ditonton/domain/entities/genre.dart';
+import 'package:ditonton/domain/entities/tv.dart';
+import 'package:ditonton/domain/entities/tv_detail.dart';
 import 'package:ditonton/presentation/provider/tv_detail_notifier.dart';
+import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -35,12 +41,111 @@ class _TvDetailPageState extends State<TvDetailPage> {
             return Center(child: CircularProgressIndicator());
           } else if (provider.tvDetailState == RequestState.Loaded) {
             final tv = provider.tvDetail;
-            return Center(child: Text(tv.name));
+            return SafeArea(
+              child: TvDetailContent(tv, provider.tvRecommendations),
+            );
           } else {
             return Text(provider.message);
           }
         },
       ),
     );
+  }
+}
+
+class TvDetailContent extends StatelessWidget {
+  final TvDetail tv;
+  final List<Tv> recommendations;
+
+  const TvDetailContent(this.tv, this.recommendations, {super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final screenWidth = MediaQuery.of(context).size.width;
+
+    return Stack(
+      children: [
+        CachedNetworkImage(
+          imageUrl: '$BASE_IMAGE_URL${tv.posterPath}',
+          width: screenWidth,
+          placeholder: (context, url) =>
+              const Center(child: CircularProgressIndicator()),
+          errorWidget: (context, url, error) => const Icon(Icons.error),
+        ),
+        Container(
+          margin: const EdgeInsets.only(top: 48 + 8),
+          child: DraggableScrollableSheet(
+            minChildSize: 0.25,
+            builder: (context, scrollController) {
+              return Container(
+                decoration: const BoxDecoration(
+                  color: kRichBlack,
+                  borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+                ),
+                padding: const EdgeInsets.only(left: 16, top: 16, right: 16),
+                child: Stack(
+                  children: [
+                    Container(
+                      margin: const EdgeInsets.only(top: 16),
+                      child: SingleChildScrollView(
+                        controller: scrollController,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(tv.name, style: kHeading5),
+                            Text(_showGenres(tv.genres)),
+                            Text('First aired: ${tv.firstAirDate ?? '-'}'),
+                            Row(
+                              children: [
+                                RatingBar.builder(
+                                  rating: tv.voteAverage / 2,
+                                  stepSize: 0.1,
+                                  itemCount: 5,
+                                  itemBuilder: (context, index) =>
+                                      Icon(Icons.star, color: kMikadoYellow),
+                                  itemSize: 24,
+                                ),
+
+                                Text('${tv.voteAverage}'),
+                              ],
+                            ),
+                            const SizedBox(height: 16),
+                            Text('Overview', style: kHeading6),
+                            Text(tv.overview),
+                          ],
+                        ),
+                      ),
+                    ),
+                    Align(
+                      alignment: Alignment.topCenter,
+                      child: Container(
+                        color: Colors.white,
+                        height: 4,
+                        width: 48,
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            },
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: CircleAvatar(
+            backgroundColor: kRichBlack,
+            foregroundColor: Colors.white,
+            child: IconButton(
+              onPressed: () => Navigator.pop(context),
+              icon: const Icon(Icons.arrow_back),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  String _showGenres(List<Genre> genres) {
+    return genres.map((genre) => genre.name).join(', ');
   }
 }
