@@ -1,8 +1,11 @@
+import 'package:ditonton/data/models/genre_model.dart';
 import 'package:ditonton/data/models/movie_table.dart';
+import 'package:ditonton/data/models/tv_detail_model.dart';
 import 'package:ditonton/domain/entities/genre.dart';
 import 'package:ditonton/domain/entities/movie.dart';
 import 'package:ditonton/domain/entities/movie_detail.dart';
 import 'package:ditonton/domain/entities/tv.dart';
+import 'package:ditonton/domain/entities/tv_detail.dart';
 
 final testMovie = Movie(
   adult: false,
@@ -77,3 +80,43 @@ final testTv = Tv(
 );
 
 final testTvList = [testTv];
+
+final testTvDetail = TvDetail(
+  backdropPath: '/backdrop.jpg',
+  firstAirDate: '2020-05-05',
+  genres: [Genre(id: 1, name: 'Action')],
+  id: 1,
+  name: 'Name',
+  numberOfEpisodes: 10,
+  numberOfSeasons: 2,
+  originalName: 'Original Name',
+  overview: 'Overview',
+  posterPath: '/poster.jpg',
+  status: 'Returning Series',
+  voteAverage: 1.0,
+  voteCount: 1,
+);
+
+final testTvDetailResponse = TvDetailResponse(
+  adult: false,
+  backdropPath: '/backdrop.jpg',
+  firstAirDate: '2020-05-05',
+  genres: [GenreModel(id: 1, name: 'Action')],
+  homepage: 'https://example.com',
+  id: 1,
+  inProduction: true,
+  lastAirDate: '2021-05-05',
+  name: 'Name',
+  numberOfEpisodes: 10,
+  numberOfSeasons: 2,
+  originalLanguage: 'en',
+  originalName: 'Original Name',
+  overview: 'Overview',
+  popularity: 1.0,
+  posterPath: '/poster.jpg',
+  status: 'Returning Series',
+  tagline: 'Tagline',
+  type: 'Scripted',
+  voteAverage: 1.0,
+  voteCount: 1,
+);
