@@ -64,7 +64,7 @@ void main() {
     when(mockNotifier.topRatedState).thenReturn(RequestState.Error);
     when(mockNotifier.message).thenReturn('Error message');
 
-    final textFinder = find.byKey(Key('Failed'));
+    final textFinder = find.text('Failed');
 
     await tester.pumpWidget(_makeTestableWidget(HomeTvPage()));
 
