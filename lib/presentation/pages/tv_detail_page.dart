@@ -45,7 +45,7 @@ class _TvDetailPageState extends State<TvDetailPage> {
               child: TvDetailContent(tv, provider.tvRecommendations),
             );
           } else {
-            return Text(provider.message);
+            return Center(child: Text(provider.message));
           }
         },
       ),
