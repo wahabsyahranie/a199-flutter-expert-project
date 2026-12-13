@@ -112,6 +112,9 @@ class TvDetailContent extends StatelessWidget {
                             const SizedBox(height: 16),
                             Text('Overview', style: kHeading6),
                             Text(tv.overview),
+                            const SizedBox(height: 16),
+                            Text('Recommendations', style: kHeading6),
+                            _buildRecommendations(),
                           ],
                         ),
                       ),
@@ -147,5 +150,51 @@ class TvDetailContent extends StatelessWidget {
 
   String _showGenres(List<Genre> genres) {
     return genres.map((genre) => genre.name).join(', ');
+  }
+
+  Widget _buildRecommendations() {
+    return Consumer<TvDetailNotifier>(
+      builder: (context, data, child) {
+        if (data.recommendationState == RequestState.Loading) {
+          return Center(child: CircularProgressIndicator());
+        } else if (data.recommendationState == RequestState.Error) {
+          return Text(data.message);
+        } else if (data.recommendationState == RequestState.Loaded) {
+          return Container(
+            height: 150,
+            child: ListView.builder(
+              itemCount: recommendations.length,
+              scrollDirection: Axis.horizontal,
+              itemBuilder: (context, index) {
+                final item = recommendations[index];
+                return Padding(
+                  padding: const EdgeInsets.all(4.0),
+                  child: InkWell(
+                    onTap: () {
+                      Navigator.pushReplacementNamed(
+                        context,
+                        TvDetailPage.ROUTE_NAME,
+                        arguments: item.id,
+                      );
+                    },
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.all(Radius.circular(8)),
+                      child: CachedNetworkImage(
+                        imageUrl: '$BASE_IMAGE_URL${item.posterPath}',
+                        placeholder: (context, url) =>
+                            Center(child: CircularProgressIndicator()),
+                        errorWidget: (context, url, error) => Icon(Icons.error),
+                      ),
+                    ),
+                  ),
+                );
+              },
+            ),
+          );
+        } else {
+          return Container();
+        }
+      },
+    );
   }
 }
