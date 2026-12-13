@@ -65,7 +65,7 @@ class _HomeTvPageState extends State<HomeTvPage> {
                   } else if (state == RequestState.Loaded) {
                     return TvList(data.onTheAirTv);
                   } else {
-                    return Center(key: Key('Failed'), child: Text('Failed'));
+                    return Text('Failed');
                   }
                 },
               ),
@@ -82,7 +82,7 @@ class _HomeTvPageState extends State<HomeTvPage> {
                   } else if (state == RequestState.Loaded) {
                     return TvList(data.popularTv);
                   } else {
-                    return Center(key: Key('Failed'), child: Text('Failed'));
+                    return Text('Failed');
                   }
                 },
               ),
@@ -99,7 +99,7 @@ class _HomeTvPageState extends State<HomeTvPage> {
                   } else if (state == RequestState.Loaded) {
                     return TvList(data.topRatedTv);
                   } else {
-                    return Center(key: Key('Failed'), child: Text('Failed'));
+                    return Text('Failed');
                   }
                 },
               ),
