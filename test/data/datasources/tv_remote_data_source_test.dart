@@ -192,4 +192,40 @@ void main() {
       },
     );
   });
+
+  group('searchTv', () {
+    final tQuery = 'Spiderman';
+    final tTvList = TvResponse.fromJson(
+      json.decode(readJson('dummy_data/tv_popular.json')),
+    ).tvList;
+
+    test('should return tv list when the response code is 200', () async {
+      when(
+        mockHttpClient.get(
+          Uri.parse('$BASE_URL/search/tv?$API_KEY&query=$tQuery'),
+        ),
+      ).thenAnswer(
+        (_) async => http.Response(readJson('dummy_data/tv_popular.json'), 200),
+      );
+
+      final result = await dataSource.searchTv(tQuery);
+
+      expect(result, equals(tTvList));
+    });
+
+    test(
+      'should throw Server Exception when the response code is 404 or other',
+      () async {
+        when(
+          mockHttpClient.get(
+            Uri.parse('$BASE_URL/search/tv?$API_KEY&query=$tQuery'),
+          ),
+        ).thenAnswer((_) async => http.Response('Not Found', 404));
+
+        final call = dataSource.searchTv(tQuery);
+
+        expect(call, throwsA(isA<ServerException>()));
+      },
+    );
+  });
 }

@@ -237,4 +237,45 @@ void main() {
       );
     });
   });
+
+  group('Search Tv', () {
+    const tQuery = 'Spiderman';
+
+    test('should return data (tv list) when the call is succesfull', () async {
+      when(mockTvRemoteDataSource.searchTv(tQuery))
+          .thenAnswer((_) async => tTvModelList);
+
+      final result = await repository.searchTv(tQuery);
+
+      verify(mockTvRemoteDataSource.searchTv(tQuery));
+      final resultList = result.getOrElse(() => []);
+      expect(resultList, testTvList);
+    });
+
+    test(
+      'should return server failure when call to data source is unsuccessful',
+      () async {
+        when(mockTvRemoteDataSource.searchTv(tQuery))
+            .thenThrow(ServerException());
+
+        final result = await repository.searchTv(tQuery);
+
+        verify(mockTvRemoteDataSource.searchTv(tQuery));
+        expect(result, equals(Left(ServerFailure(''))));
+      },
+    );
+
+    test('should return connection failure when the device is not connected to internet', () async {
+      when(mockTvRemoteDataSource.searchTv(tQuery))
+          .thenThrow(SocketException('Failed to connect to the network'));
+
+      final result = await repository.searchTv(tQuery);
+
+      verify(mockTvRemoteDataSource.searchTv(tQuery));
+      expect(
+        result,
+        equals(Left(ConnectionFailure('Failed to connect to the network'))),
+      );
+    });
+  });
 }
