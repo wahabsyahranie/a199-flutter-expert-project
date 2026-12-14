@@ -29,6 +29,10 @@ class _TvDetailPageState extends State<TvDetailPage> {
         context,
         listen: false,
       ).fetchTvDetail(widget.id);
+      Provider.of<TvDetailNotifier>(
+        context,
+        listen: false,
+      ).loadWatchlistStatus(widget.id);
     });
   }
 
@@ -42,7 +46,11 @@ class _TvDetailPageState extends State<TvDetailPage> {
           } else if (provider.tvDetailState == RequestState.Loaded) {
             final tv = provider.tvDetail;
             return SafeArea(
-              child: TvDetailContent(tv, provider.tvRecommendations),
+              child: TvDetailContent(
+                tv,
+                provider.tvRecommendations,
+                provider.isAddedToWatchlist,
+              ),
             );
           } else {
             return Center(child: Text(provider.message));
@@ -56,8 +64,14 @@ class _TvDetailPageState extends State<TvDetailPage> {
 class TvDetailContent extends StatelessWidget {
   final TvDetail tv;
   final List<Tv> recommendations;
+  final bool isAddedToWatchlist;
 
-  const TvDetailContent(this.tv, this.recommendations, {super.key});
+  const TvDetailContent(
+    this.tv,
+    this.recommendations,
+    this.isAddedToWatchlist, {
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -93,6 +107,45 @@ class TvDetailContent extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(tv.name, style: kHeading5),
+                            FilledButton(
+                              onPressed: () async {
+                                if (!isAddedToWatchlist) {
+                                  await Provider.of<TvDetailNotifier>(
+                                    context,
+                                    listen: false,
+                                  ).addWatchlist(tv);
+                                } else {
+                                  await Provider.of<TvDetailNotifier>(
+                                    context,
+                                    listen: false,
+                                  ).removeFromWatchlist(tv);
+                                }
+                                final message = Provider.of<TvDetailNotifier>(
+                                  context,
+                                  listen: false,
+                                ).watchlistMessage;
+
+                                if (message ==
+                                        TvDetailNotifier
+                                            .watchlistAddSuccessMessage ||
+                                    message ==
+                                        TvDetailNotifier
+                                            .watchlistRemoveSuccessMessage) {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    SnackBar(content: Text(message)),
+                                  );
+                                }
+                              },
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  isAddedToWatchlist
+                                      ? Icon(Icons.check)
+                                      : Icon(Icons.add),
+                                  Text('Watchlist'),
+                                ],
+                              ),
+                            ),
                             Text(_showGenres(tv.genres)),
                             Text('First aired: ${tv.firstAirDate ?? '-'}'),
                             Row(

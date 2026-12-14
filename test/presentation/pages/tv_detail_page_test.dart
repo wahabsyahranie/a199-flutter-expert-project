@@ -40,6 +40,7 @@ void main() {
     WidgetTester tester,
   ) async {
     when(mockNotifier.tvDetailState).thenReturn(RequestState.Loaded);
+    when(mockNotifier.isAddedToWatchlist).thenReturn(false);
     when(mockNotifier.tvDetail).thenReturn(testTvDetail);
     when(mockNotifier.recommendationState).thenReturn(RequestState.Loaded);
     when(mockNotifier.tvRecommendations).thenReturn(<Tv>[]);
@@ -66,6 +67,7 @@ void main() {
     'Page should display error message when recommendation is error',
     (WidgetTester tester) async {
       when(mockNotifier.tvDetailState).thenReturn(RequestState.Loaded);
+      when(mockNotifier.isAddedToWatchlist).thenReturn(false);
       when(mockNotifier.tvDetail).thenReturn(testTvDetail);
       when(mockNotifier.recommendationState).thenReturn(RequestState.Error);
       when(mockNotifier.tvRecommendations).thenReturn(<Tv>[]);
