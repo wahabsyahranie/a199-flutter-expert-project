@@ -1,11 +1,11 @@
 import 'package:dartz/dartz.dart';
 import 'package:core/core.dart';
-import '../../../domain/entities/movie.dart';
-import '../../../domain/usecases/search_movies.dart';
-import '../../../presentation/provider/movie_search_notifier.dart';
+import 'package:core/domain/entities/movie.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
+import 'package:search/domain/usecases/search_movies.dart';
+import 'package:search/presentation/provider/movie_search_notifier.dart';
 
 import 'movie_search_notifier_test.mocks.dart';
 

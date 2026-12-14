@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:core/core.dart';
+import 'package:core/utils/routes.dart';
 import '../../domain/entities/genre.dart';
 import '../../domain/entities/tv.dart';
 import '../../domain/entities/tv_detail.dart';
@@ -234,7 +235,7 @@ class TvDetailContent extends StatelessWidget {
                     onTap: () {
                       Navigator.pushReplacementNamed(
                         context,
-                        TvDetailPage.ROUTE_NAME,
+                        TV_DETAIL_ROUTE,
                         arguments: item.id,
                       );
                     },

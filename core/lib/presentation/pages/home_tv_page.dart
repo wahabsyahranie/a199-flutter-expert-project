@@ -1,11 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:core/core.dart';
+import 'package:core/utils/routes.dart';
 import '../../domain/entities/tv.dart';
-import 'on_the_air_tv_page.dart';
-import 'popular_tv_page.dart';
-import 'search_tv_page.dart';
-import 'top_rated_tv_page.dart';
-import 'tv_detail_page.dart';
 import '../provider/tv_list_notifier.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -39,7 +35,7 @@ class _HomeTvPageState extends State<HomeTvPage> {
         actions: [
           IconButton(
             onPressed: () {
-              Navigator.pushNamed(context, SearchTvPage.ROUTE_NAME);
+              Navigator.pushNamed(context, SEARCH_TV_ROUTE);
             },
             icon: const Icon(Icons.search),
           ),
@@ -54,7 +50,7 @@ class _HomeTvPageState extends State<HomeTvPage> {
               _buildSubHeading(
                 title: 'On The Air',
                 onTap: () =>
-                    Navigator.pushNamed(context, OnTheAirTvPage.ROUTE_NAME),
+                    Navigator.pushNamed(context, ON_THE_AIR_ROUTE),
               ),
               Consumer<TvListNotifier>(
                 builder: (context, data, child) {
@@ -71,7 +67,7 @@ class _HomeTvPageState extends State<HomeTvPage> {
               _buildSubHeading(
                 title: 'Popular',
                 onTap: () =>
-                    Navigator.pushNamed(context, PopularTvPage.ROUTE_NAME),
+                    Navigator.pushNamed(context, POPULAR_TV_ROUTE),
               ),
               Consumer<TvListNotifier>(
                 builder: (context, data, child) {
@@ -88,7 +84,7 @@ class _HomeTvPageState extends State<HomeTvPage> {
               _buildSubHeading(
                 title: 'Top Rated',
                 onTap: () =>
-                    Navigator.pushNamed(context, TopRatedTvPage.ROUTE_NAME),
+                    Navigator.pushNamed(context, TOP_RATED_TV_ROUTE),
               ),
               Consumer<TvListNotifier>(
                 builder: (context, data, child) {
@@ -148,7 +144,7 @@ class TvList extends StatelessWidget {
               onTap: () {
                 Navigator.pushNamed(
                   context,
-                  TvDetailPage.ROUTE_NAME,
+                  TV_DETAIL_ROUTE,
                   arguments: item.id,
                 );
               },

@@ -1,6 +1,6 @@
 import 'package:core/core.dart';
+import 'package:core/presentation/widgets/movie_card_list.dart';
 import '../provider/movie_search_notifier.dart';
-import '../widgets/movie_card_list.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
