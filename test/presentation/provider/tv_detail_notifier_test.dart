@@ -3,6 +3,9 @@ import 'package:ditonton/common/failure.dart';
 import 'package:ditonton/common/state_enum.dart';
 import 'package:ditonton/domain/usecases/get_tv_detail.dart';
 import 'package:ditonton/domain/usecases/get_tv_recommendations.dart';
+import 'package:ditonton/domain/usecases/get_watchlist_tv_status.dart';
+import 'package:ditonton/domain/usecases/remove_watchlist_tv.dart';
+import 'package:ditonton/domain/usecases/save_watchlist_tv.dart';
 import 'package:ditonton/presentation/provider/tv_detail_notifier.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mockito/annotations.dart';
@@ -11,11 +14,20 @@ import 'package:mockito/mockito.dart';
 import '../../dummy_data/dummy_objects.dart';
 import 'tv_detail_notifier_test.mocks.dart';
 
-@GenerateMocks([GetTvDetail, GetTvRecommendations])
+@GenerateMocks([
+  GetTvDetail,
+  GetTvRecommendations,
+  GetWatchlistTvStatus,
+  SaveWatchlistTv,
+  RemoveWatchlistTv,
+])
 void main() {
   late TvDetailNotifier provider;
   late MockGetTvDetail mockGetTvDetail;
   late MockGetTvRecommendations mockGetTvRecommendations;
+  late MockGetWatchlistTvStatus mockGetWatchlistTvStatus;
+  late MockSaveWatchlistTv mockSaveWatchlistTv;
+  late MockRemoveWatchlistTv mockRemoveWatchlistTv;
   late int listenerCallCount;
 
   const tId = 1;
@@ -24,10 +36,16 @@ void main() {
     listenerCallCount = 0;
     mockGetTvDetail = MockGetTvDetail();
     mockGetTvRecommendations = MockGetTvRecommendations();
+    mockGetWatchlistTvStatus = MockGetWatchlistTvStatus();
+    mockSaveWatchlistTv = MockSaveWatchlistTv();
+    mockRemoveWatchlistTv = MockRemoveWatchlistTv();
     provider =
         TvDetailNotifier(
           getTvDetail: mockGetTvDetail,
           getTvRecommendations: mockGetTvRecommendations,
+          getWatchlistTvStatus: mockGetWatchlistTvStatus,
+          saveWatchlistTv: mockSaveWatchlistTv,
+          removeWatchlistTv: mockRemoveWatchlistTv,
         )..addListener(() {
           listenerCallCount++;
         });

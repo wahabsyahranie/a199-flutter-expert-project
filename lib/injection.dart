@@ -84,6 +84,9 @@ void init() {
     () => TvDetailNotifier(
       getTvDetail: locator(),
       getTvRecommendations: locator(),
+      getWatchlistTvStatus: locator(),
+      saveWatchlistTv: locator(),
+      removeWatchlistTv: locator(),
     ),
   );
   locator.registerFactory(() => TvSearchNotifier(searchTv: locator()));
