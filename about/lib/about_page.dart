@@ -1,4 +1,3 @@
-import 'package:ditonton/common/constants.dart';
 import 'package:material_ui/material_ui.dart';
 
 class AboutPage extends StatelessWidget {
@@ -13,7 +12,7 @@ class AboutPage extends StatelessWidget {
             children: [
               Expanded(
                 child: Container(
-                  color: kPrussianBlue,
+                  color: Color(0xFF03566),
                   child: Center(
                     child: Image.asset('assets/circle-g.png', width: 128),
                   ),
@@ -22,7 +21,7 @@ class AboutPage extends StatelessWidget {
               Expanded(
                 child: Container(
                   padding: const EdgeInsets.all(32.0),
-                  color: kMikadoYellow,
+                  color: Color(0xFFffc300),
                   child: Text(
                     'Ditonton merupakan sebuah aplikasi katalog film yang dikembangkan oleh Dicoding Indonesia sebagai contoh proyek aplikasi untuk kelas Menjadi Flutter Developer Expert.',
                     style: TextStyle(color: Colors.black87, fontSize: 16),
