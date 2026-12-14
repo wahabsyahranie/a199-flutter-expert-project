@@ -11,6 +11,8 @@ dependencies:
   flutter:
     sdk: flutter
   material_ui: ^1.13.0
+  core:
+    path: ../core
 
 dev_dependencies:
   flutter_test:

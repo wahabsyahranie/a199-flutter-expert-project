@@ -8,8 +8,21 @@ environment:
   flutter: ">=1.17.0"
 
 dependencies:
+  cached_network_image: ^4.1.1
+  dartz: ^0.10.1
+  equatable: ^3.0.0
   flutter:
     sdk: flutter
+  google_fonts: ^9.0.0
+  http: ^1.7.0
+  material_ui: ^1.13.0
+  provider: ^6.1.6
+  sqflite: ^2.4.7
+
+  about:
+    path: ../about
+  flutter_rating_bar: ^5.0.0
+  mockito: ^5.9.0
 
 dev_dependencies:
   flutter_test:

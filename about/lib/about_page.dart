@@ -1,7 +1,10 @@
+import 'package:core/core.dart';
 import 'package:material_ui/material_ui.dart';
 
 class AboutPage extends StatelessWidget {
   static const ROUTE_NAME = '/about';
+
+  const AboutPage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -12,7 +15,7 @@ class AboutPage extends StatelessWidget {
             children: [
               Expanded(
                 child: Container(
-                  color: Color(0xFF03566),
+                  color: kPrussianBlue,
                   child: Center(
                     child: Image.asset('assets/circle-g.png', width: 128),
                   ),
@@ -21,7 +24,7 @@ class AboutPage extends StatelessWidget {
               Expanded(
                 child: Container(
                   padding: const EdgeInsets.all(32.0),
-                  color: Color(0xFFffc300),
+                  color: kMikadoYellow,
                   child: Text(
                     'Ditonton merupakan sebuah aplikasi katalog film yang dikembangkan oleh Dicoding Indonesia sebagai contoh proyek aplikasi untuk kelas Menjadi Flutter Developer Expert.',
                     style: TextStyle(color: Colors.black87, fontSize: 16),
