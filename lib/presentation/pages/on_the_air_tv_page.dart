@@ -1,8 +1,7 @@
-import 'package:ditonton/common/state_enum.dart';
-import 'package:ditonton/presentation/provider/on_the_air_tv_notifier.dart';
+import 'package:ditonton/presentation/bloc/on_the_air_tv_bloc.dart';
 import 'package:ditonton/presentation/widgets/tv_card_list.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:provider/provider.dart';
 
 class OnTheAirTvPage extends StatefulWidget {
   static const ROUTE_NAME = '/on-the-air-tv';
@@ -18,10 +17,7 @@ class _OnTheAirTvPageState extends State<OnTheAirTvPage> {
   void initState() {
     super.initState();
     Future.microtask(
-      () => Provider.of<OnTheAirTvNotifier>(
-        context,
-        listen: false,
-      ).fetchOnTheAirTv(),
+      () => context.read<OnTheAirTvBloc>().add(FetchOnTheAirTv()),
     );
   }
 
@@ -31,23 +27,25 @@ class _OnTheAirTvPageState extends State<OnTheAirTvPage> {
       appBar: AppBar(title: const Text('On The Air TV Series')),
       body: Padding(
         padding: const EdgeInsets.all(8.0),
-        child: Consumer<OnTheAirTvNotifier>(
-          builder: (context, data, child) {
-            if (data.state == RequestState.Loading) {
+        child: BlocBuilder<OnTheAirTvBloc, OnTheAirTvState>(
+          builder: (context, state) {
+            if (state is OnTheAirTvLoading) {
               return Center(child: CircularProgressIndicator());
-            } else if (data.state == RequestState.Loaded) {
+            } else if (state is OnTheAirTvHasData) {
               return ListView.builder(
-                itemCount: data.tv.length,
+                itemCount: state.result.length,
                 itemBuilder: (context, index) {
-                  final tv = data.tv[index];
+                  final tv = state.result[index];
                   return TvCard(tv: tv);
                 },
               );
-            } else {
+            } else if (state is OnTheAirTvError) {
               return Center(
                 key: Key('error_message'),
-                child: Text(data.message),
+                child: Text(state.message),
               );
+            } else {
+              return SizedBox();
             }
           },
         ),
