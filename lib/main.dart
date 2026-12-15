@@ -1,6 +1,7 @@
 import 'package:ditonton/common/constants.dart';
 import 'package:ditonton/common/utils.dart';
 import 'package:ditonton/firebase_options.dart';
+import 'package:ditonton/presentation/bloc/now_playing_movies_bloc.dart';
 import 'package:ditonton/presentation/bloc/search_bloc.dart';
 import 'package:ditonton/presentation/pages/about_page.dart';
 import 'package:ditonton/presentation/pages/home_tv_page.dart';
@@ -70,6 +71,7 @@ class MyApp extends StatelessWidget {
           create: (_) => di.locator<WatchlistTvNotifier>(),
         ),
         BlocProvider(create: (_) => di.locator<SearchBloc>()),
+        BlocProvider(create: (_) => di.locator<NowPlayingMoviesBloc>()),
       ],
       child: MaterialApp(
         title: 'Flutter Demo',
