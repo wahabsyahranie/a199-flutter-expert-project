@@ -34,7 +34,7 @@ class DatabaseHelper {
       version: 2,
       onCreate: _onCreate,
       onUpgrade: _onUpgrade,
-      password: encrypt('MY_SECURE_PASSWORD'),
+      // password: encrypt('MY_SECURE_PASSWORD'),
     );
     return db;
   }
