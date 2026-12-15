@@ -14,6 +14,7 @@ class NowPlayingMoviesBloc
     : super(NowPlayingMoviesEmpty()) {
     on<FetchNowPlayingMovies>((event, emit) async {
       emit(NowPlayingMoviesLoading());
+
       final result = await _getNowPlayingMovies.execute();
 
       result.fold(
