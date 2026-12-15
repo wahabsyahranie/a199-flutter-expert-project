@@ -1,73 +1,105 @@
-// import 'package:ditonton/common/state_enum.dart';
-// import 'package:ditonton/domain/entities/tv.dart';
-// import 'package:ditonton/presentation/pages/home_tv_page.dart';
-// import 'package:ditonton/presentation/provider/tv_list_notifier.dart';
-// import 'package:material_ui/material_ui.dart';
-// import 'package:flutter_test/flutter_test.dart';
-// import 'package:mockito/annotations.dart';
-// import 'package:mockito/mockito.dart';
-// import 'package:provider/provider.dart';
+import 'package:bloc_test/bloc_test.dart';
+import 'package:ditonton/domain/entities/tv.dart';
+import 'package:ditonton/presentation/bloc/on_the_air_tv_bloc.dart';
+import 'package:ditonton/presentation/bloc/popular_tv_bloc.dart';
+import 'package:ditonton/presentation/bloc/top_rated_tv_bloc.dart';
+import 'package:ditonton/presentation/pages/home_tv_page.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
-// import 'home_tv_page_test.mocks.dart';
+class MockOnTheAirTvBloc extends MockBloc<OnTheAirTvEvent, OnTheAirTvState>
+    implements OnTheAirTvBloc {}
 
-// @GenerateMocks([TvListNotifier])
-// void main() {
-//   late MockTvListNotifier mockNotifier;
+class MockPopularTvBloc extends MockBloc<PopularTvEvent, PopularTvState>
+    implements PopularTvBloc {}
 
-//   setUp(() {
-//     mockNotifier = MockTvListNotifier();
-//   });
+class MockTopRatedTvBloc extends MockBloc<TopRatedTvEvent, TopRatedTvState>
+    implements TopRatedTvBloc {}
 
-//   Widget _makeTestableWidget(Widget body) {
-//     return ChangeNotifierProvider<TvListNotifier>.value(
-//       value: mockNotifier,
-//       child: MaterialApp(home: body),
-//     );
-//   }
+void main() {
+  late MockOnTheAirTvBloc mockOnTheAirBloc;
+  late MockPopularTvBloc mockPopularBloc;
+  late MockTopRatedTvBloc mockTopRatedBloc;
 
-//   testWidgets('Page should display progress bars when all lists are loading', (
-//     WidgetTester tester,
-//   ) async {
-//     when(mockNotifier.onTheAirState).thenReturn(RequestState.Loading);
-//     when(mockNotifier.popularState).thenReturn(RequestState.Loading);
-//     when(mockNotifier.topRatedState).thenReturn(RequestState.Loading);
+  setUp(() {
+    mockOnTheAirBloc = MockOnTheAirTvBloc();
+    mockPopularBloc = MockPopularTvBloc();
+    mockTopRatedBloc = MockTopRatedTvBloc();
+  });
 
-//     final progressBarFinder = find.byType(CircularProgressIndicator);
+  void setStates({
+    required OnTheAirTvState onTheAir,
+    required PopularTvState popular,
+    required TopRatedTvState topRated,
+  }) {
+    whenListen(
+      mockOnTheAirBloc,
+      Stream<OnTheAirTvState>.empty(),
+      initialState: onTheAir,
+    );
+    whenListen(
+      mockPopularBloc,
+      Stream<PopularTvState>.empty(),
+      initialState: popular,
+    );
+    whenListen(
+      mockTopRatedBloc,
+      Stream<TopRatedTvState>.empty(),
+      initialState: topRated,
+    );
+  }
 
-//     await tester.pumpWidget(_makeTestableWidget(HomeTvPage()));
+  Widget _makeTestableWidget(Widget body) {
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider<OnTheAirTvBloc>.value(value: mockOnTheAirBloc),
+        BlocProvider<PopularTvBloc>.value(value: mockPopularBloc),
+        BlocProvider<TopRatedTvBloc>.value(value: mockTopRatedBloc),
+      ],
+      child: MaterialApp(home: body),
+    );
+  }
 
-//     expect(progressBarFinder, findsNWidgets(3));
-//   });
+  testWidgets('Page should display progress bars when all lists are loading', (
+    WidgetTester tester,
+  ) async {
+    setStates(
+      onTheAir: OnTheAirTvLoading(),
+      popular: PopularTvLoading(),
+      topRated: TopRatedTvLoading(),
+    );
 
-//   testWidgets('Page should display three TvList when data is loaded', (
-//     WidgetTester tester,
-//   ) async {
-//     when(mockNotifier.onTheAirState).thenReturn(RequestState.Loaded);
-//     when(mockNotifier.onTheAirTv).thenReturn(<Tv>[]);
-//     when(mockNotifier.popularState).thenReturn(RequestState.Loaded);
-//     when(mockNotifier.popularTv).thenReturn(<Tv>[]);
-//     when(mockNotifier.topRatedState).thenReturn(RequestState.Loaded);
-//     when(mockNotifier.topRatedTv).thenReturn(<Tv>[]);
+    await tester.pumpWidget(_makeTestableWidget(HomeTvPage()));
 
-//     final listViewFinder = find.byType(ListView);
+    expect(find.byType(CircularProgressIndicator), findsNWidgets(3));
+  });
 
-//     await tester.pumpWidget(_makeTestableWidget(HomeTvPage()));
+  testWidgets('Page should display lists when all data is loaded', (
+    WidgetTester tester,
+  ) async {
+    setStates(
+      onTheAir: OnTheAirTvHasData(<Tv>[]),
+      popular: PopularTvHasData(<Tv>[]),
+      topRated: TopRatedTvHasData(<Tv>[]),
+    );
 
-//     expect(listViewFinder, findsNWidgets(3));
-//   });
+    await tester.pumpWidget(_makeTestableWidget(HomeTvPage()));
 
-//   testWidgets('Page should display Failed text when all lists are error', (
-//     WidgetTester tester,
-//   ) async {
-//     when(mockNotifier.onTheAirState).thenReturn(RequestState.Error);
-//     when(mockNotifier.popularState).thenReturn(RequestState.Error);
-//     when(mockNotifier.topRatedState).thenReturn(RequestState.Error);
-//     when(mockNotifier.message).thenReturn('Error message');
+    expect(find.byType(TvList), findsNWidgets(3));
+  });
 
-//     final textFinder = find.text('Failed');
+  testWidgets('Page should display Failed text when all lists are error', (
+    WidgetTester tester,
+  ) async {
+    setStates(
+      onTheAir: OnTheAirTvError('Error message'),
+      popular: PopularTvError('Error message'),
+      topRated: TopRatedTvError('Error message'),
+    );
 
-//     await tester.pumpWidget(_makeTestableWidget(HomeTvPage()));
+    await tester.pumpWidget(_makeTestableWidget(HomeTvPage()));
 
-//     expect(textFinder, findsNWidgets(3));
-//   });
-// }
+    expect(find.text('Failed'), findsNWidgets(3));
+  });
+}

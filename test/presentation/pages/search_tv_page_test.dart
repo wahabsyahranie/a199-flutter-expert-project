@@ -1,78 +1,67 @@
-// import 'package:ditonton/common/state_enum.dart';
-// import 'package:ditonton/domain/entities/tv.dart';
-// import 'package:ditonton/presentation/pages/search_tv_page.dart';
-// import 'package:material_ui/material_ui.dart';
-// import 'package:flutter_test/flutter_test.dart';
-// import 'package:mockito/annotations.dart';
-// import 'package:mockito/mockito.dart';
-// import 'package:provider/provider.dart';
+import 'package:bloc_test/bloc_test.dart';
+import 'package:ditonton/domain/entities/tv.dart';
+import 'package:ditonton/presentation/bloc/search_tv_bloc.dart';
+import 'package:ditonton/presentation/pages/search_tv_page.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
-// import 'search_tv_page_test.mocks.dart';
+class MockSearchTvBloc extends MockBloc<SearchTvEvent, SearchTvState>
+    implements SearchTvBloc {}
 
-// @GenerateMocks([TvSearchNotifier])
-// void main() {
-//   late MockTvSearchNotifier mockNotifier;
+void main() {
+  late MockSearchTvBloc mockBloc;
 
-//   setUp(() {
-//     mockNotifier = MockTvSearchNotifier();
-//   });
+  setUp(() {
+    mockBloc = MockSearchTvBloc();
+  });
 
-//   Widget _makeTestableWidget(Widget body) {
-//     return ChangeNotifierProvider<TvSearchNotifier>.value(
-//       value: mockNotifier,
-//       child: MaterialApp(home: body),
-//     );
-//   }
+  Widget _makeTestableWidget(Widget body) {
+    return BlocProvider<SearchTvBloc>.value(
+      value: mockBloc,
+      child: MaterialApp(home: body),
+    );
+  }
 
-//   testWidgets('should display progress bar when loading', (
-//     WidgetTester tester,
-//   ) async {
-//     when(mockNotifier.state).thenReturn(RequestState.Loading);
-//     // when(mockNotifier.searchResult).thenReturn(<Tv>[]);
+  testWidgets('Page should display progress bar when loading', (
+    WidgetTester tester,
+  ) async {
+    whenListen(
+      mockBloc,
+      Stream<SearchTvState>.empty(),
+      initialState: SearchTvLoading(),
+    );
 
-//     final progressBarFinder = find.byType(CircularProgressIndicator);
+    await tester.pumpWidget(_makeTestableWidget(SearchTvPage()));
 
-//     await tester.pumpWidget(_makeTestableWidget(SearchTvPage()));
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+  });
 
-//     expect(progressBarFinder, findsOneWidget);
-//   });
+  testWidgets('Page should display ListView when data is loaded', (
+    WidgetTester tester,
+  ) async {
+    whenListen(
+      mockBloc,
+      Stream<SearchTvState>.empty(),
+      initialState: SearchTvHasData(<Tv>[]),
+    );
 
-//   testWidgets('should display ListView when data is loaded', (
-//     WidgetTester tester,
-//   ) async {
-//     when(mockNotifier.state).thenReturn(RequestState.Loaded);
-//     when(mockNotifier.searchResult).thenReturn(<Tv>[]);
+    await tester.pumpWidget(_makeTestableWidget(SearchTvPage()));
 
-//     final listViewFinder = find.byType(ListView);
+    expect(find.byType(ListView), findsOneWidget);
+  });
 
-//     await tester.pumpWidget(_makeTestableWidget(SearchTvPage()));
+  testWidgets('Page should display message when error', (
+    WidgetTester tester,
+  ) async {
+    whenListen(
+      mockBloc,
+      Stream<SearchTvState>.empty(),
+      initialState: SearchTvError('Error message'),
+    );
 
-//     expect(listViewFinder, findsOneWidget);
-//   });
+    await tester.pumpWidget(_makeTestableWidget(SearchTvPage()));
 
-//   testWidgets('should display error message when error', (
-//     WidgetTester tester,
-//   ) async {
-//     when(mockNotifier.state).thenReturn(RequestState.Error);
-//     when(mockNotifier.message).thenReturn('Error message');
-
-//     final textFinder = find.text('Error message');
-
-//     await tester.pumpWidget(_makeTestableWidget(SearchTvPage()));
-
-//     expect(textFinder, findsOneWidget);
-//   });
-
-//   testWidgets('should call fetchSearchTv when user submits query', (
-//     WidgetTester tester,
-//   ) async {
-//     when(mockNotifier.state).thenReturn(RequestState.Loaded);
-//     when(mockNotifier.searchResult).thenReturn(<Tv>[]);
-
-//     await tester.pumpWidget(_makeTestableWidget(SearchTvPage()));
-//     await tester.enterText(find.byType(TextField), 'ncis');
-//     await tester.testTextInput.receiveAction(TextInputAction.search);
-
-//     verify(mockNotifier.fetchSearchTv('ncis'));
-//   });
-// }
+    expect(find.text('Error message'), findsOneWidget);
+  });
+}
