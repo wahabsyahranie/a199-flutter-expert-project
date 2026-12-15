@@ -15,6 +15,9 @@ class SearchError extends SearchState {
   final String message;
 
   SearchError(this.message);
+
+  @override
+  List<Object> get props => [message];
 }
 
 class SearchHasData extends SearchState {
