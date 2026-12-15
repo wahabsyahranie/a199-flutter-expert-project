@@ -5,7 +5,6 @@ import 'package:ditonton/data/models/movie_table.dart';
 import 'package:ditonton/data/models/tv_table.dart';
 import 'package:sqflite_sqlcipher/sqflite.dart';
 
-
 class DatabaseHelper {
   static DatabaseHelper? _databaseHelper;
   DatabaseHelper._instance() {
@@ -35,7 +34,7 @@ class DatabaseHelper {
       version: 2,
       onCreate: _onCreate,
       onUpgrade: _onUpgrade,
-      password: encrypt('MY_SECURE_PASSWORD')
+      password: encrypt('MY_SECURE_PASSWORD'),
     );
     return db;
   }
