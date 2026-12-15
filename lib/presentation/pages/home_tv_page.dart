@@ -3,6 +3,7 @@ import 'package:ditonton/common/constants.dart';
 import 'package:ditonton/common/state_enum.dart';
 import 'package:ditonton/domain/entities/tv.dart';
 import 'package:ditonton/presentation/bloc/on_the_air_tv_bloc.dart';
+import 'package:ditonton/presentation/bloc/popular_tv_bloc.dart';
 import 'package:ditonton/presentation/pages/on_the_air_tv_page.dart';
 import 'package:ditonton/presentation/pages/popular_tv_page.dart';
 import 'package:ditonton/presentation/pages/search_tv_page.dart';
@@ -28,9 +29,8 @@ class _HomeTvPageState extends State<HomeTvPage> {
     super.initState();
     Future.microtask(() {
       context.read<OnTheAirTvBloc>().add(FetchOnTheAirTv());
-      Provider.of<TvListNotifier>(context, listen: false)
-        ..fetchPopularTv()
-        ..fetchTopRatedTv();
+      context.read<PopularTvBloc>().add(FetchPopularTv());
+      Provider.of<TvListNotifier>(context, listen: false)..fetchTopRatedTv();
     });
   }
 
@@ -75,13 +75,12 @@ class _HomeTvPageState extends State<HomeTvPage> {
                 onTap: () =>
                     Navigator.pushNamed(context, PopularTvPage.ROUTE_NAME),
               ),
-              Consumer<TvListNotifier>(
-                builder: (context, data, child) {
-                  final state = data.popularState;
-                  if (state == RequestState.Loading) {
+              BlocBuilder<PopularTvBloc, PopularTvState>(
+                builder: (context, state) {
+                  if (state is PopularTvLoading) {
                     return Center(child: CircularProgressIndicator());
-                  } else if (state == RequestState.Loaded) {
-                    return TvList(data.popularTv);
+                  } else if (state is PopularTvHasData) {
+                    return TvList(state.result);
                   } else {
                     return Text('Failed');
                   }

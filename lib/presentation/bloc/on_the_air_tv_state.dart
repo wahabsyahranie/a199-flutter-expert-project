@@ -4,7 +4,7 @@ abstract class OnTheAirTvState extends Equatable {
   const OnTheAirTvState();
 
   @override
-  List<Object?> get props => [];
+  List<Object> get props => [];
 }
 
 class OnTheAirTvEmpty extends OnTheAirTvState {}
@@ -17,7 +17,7 @@ class OnTheAirTvError extends OnTheAirTvState {
   OnTheAirTvError(this.message);
 
   @override
-  List<Object?> get props => [message];
+  List<Object> get props => [message];
 }
 
 class OnTheAirTvHasData extends OnTheAirTvState {
@@ -26,5 +26,5 @@ class OnTheAirTvHasData extends OnTheAirTvState {
   OnTheAirTvHasData(this.result);
 
   @override
-  List<Object?> get props => [result];
+  List<Object> get props => [result];
 }
