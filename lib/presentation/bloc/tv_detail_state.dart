@@ -21,10 +21,10 @@ class TvDetailError extends TvDetailState {
 }
 
 class TvDetailHasData extends TvDetailState {
-  final TvDetail movie;
+  final TvDetail tv;
 
-  TvDetailHasData(this.movie);
+  TvDetailHasData(this.tv);
 
   @override
-  List<Object> get props => [movie];
+  List<Object> get props => [tv];
 }
