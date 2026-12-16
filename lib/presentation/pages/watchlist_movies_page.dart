@@ -55,7 +55,7 @@ class _WatchlistMoviesPageState extends State<WatchlistMoviesPage>
                 child: Text(state.message),
               );
             } else {
-              return Container();
+              return SizedBox();
             }
           },
         ),
