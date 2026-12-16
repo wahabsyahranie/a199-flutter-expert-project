@@ -39,6 +39,7 @@ import 'package:ditonton/presentation/bloc/search_tv_bloc.dart';
 import 'package:ditonton/presentation/bloc/top_rated_movies_bloc.dart';
 import 'package:ditonton/presentation/bloc/top_rated_tv_bloc.dart';
 import 'package:ditonton/presentation/bloc/tv_detail_bloc.dart';
+import 'package:ditonton/presentation/bloc/tv_recommendation_bloc.dart';
 import 'package:ditonton/presentation/bloc/tv_watchlist_status_bloc.dart';
 import 'package:ditonton/presentation/bloc/watchlist_movies_bloc.dart';
 import 'package:ditonton/presentation/provider/tv_detail_notifier.dart';
@@ -68,6 +69,7 @@ void init() {
   locator.registerFactory(
     () => TvWatchlistStatusBloc(locator(), locator(), locator()),
   );
+  locator.registerFactory(() => TvRecommendationBloc(locator()));
 
   locator.registerFactory(
     () => TvDetailNotifier(
